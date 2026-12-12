@@ -1,0 +1,807 @@
+/* Visual language v3 — tokens from docs/design.md; layout from the approved spec 0005 mockup. */
+:root {
+  --rail: #0f172a;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --ink: #0f172a;
+  --mute: #64748b;
+  --blue: #2563eb;
+  --blue-ink: #1d4ed8;
+  --blue-soft: #eff6ff;
+  --target: #cbd5e1;
+  --red: #991b1b;
+  --red-bg: #fee2e2;
+  --green: #065f46;
+  --green-bg: #d1fae5;
+  --sky: #075985;
+  --sky-bg: #e0f2fe;
+  --amber: #92400e;
+  --amber-bg: #fef3c7;
+  --slate: #334155;
+  --slate-bg: #e2e8f0;
+  --focus: #1d4ed8;
+  --focus-on-dark: #93c5fd;
+  --font: 'Inter Variable', Inter, system-ui, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  font: 16px/1.5 var(--font);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+button,
+input {
+  font-family: var(--font);
+}
+
+/* Visible focus ring everywhere (WCAG AA non-text contrast on white and on the dark rail). */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* One line with "…"; full text on hover (title) and on focus. */
+.truncate {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.truncate:focus,
+.truncate:focus-visible {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.brand b {
+  color: #60a5fa;
+}
+
+/* ---- Sign-in ---- */
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.login .side {
+  background: var(--rail);
+  color: #e2e8f0;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.login .slogan {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 12px;
+  color: #fff;
+  letter-spacing: -0.02em;
+  max-width: none;
+}
+
+.login .side p {
+  color: #94a3b8;
+  margin: 0;
+  max-width: 40ch;
+}
+
+.login .side .slogan {
+  color: #fff;
+  margin: 0 0 12px;
+}
+
+.login .side small {
+  color: #94a3b8;
+}
+
+.login .form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.fcard {
+  width: 400px;
+  max-width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.fcard h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.fcard .sub {
+  color: var(--mute);
+  margin: 0 0 22px;
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+input {
+  width: 100%;
+  font-size: 15px;
+  padding: 11px 12px;
+  border: 1px solid #8492a6; /* mockup #cbd5e1 is 1.5:1 on white; 3:1 needed for a control boundary */
+  border-radius: 10px;
+  min-height: 44px;
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus,
+input:focus-visible {
+  outline: 3px solid var(--focus-on-dark);
+  outline-offset: 1px;
+  border-color: var(--blue);
+}
+
+input:disabled {
+  background: #f8fafc;
+  color: var(--mute);
+}
+
+input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 18px;
+  min-height: 44px;
+  width: 100%;
+  margin-top: 22px;
+  cursor: pointer;
+}
+
+.btn:hover:not([disabled]) {
+  background: var(--blue-ink);
+}
+
+/* Disabled while nothing is in progress: grey, "not allowed", no hover (spec 0018, CB-4; text 6.15:1). */
+.btn[disabled] {
+  background: #e2e8f0;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+/* Disabled because a request is in flight: the busy look, marked aria-busy="true" by the page. The ghost rule
+   in kit.css (.btn.btn-ghost[disabled], same weight, loaded later) still wins for a ghost button. */
+.btn[disabled][aria-busy='true'] {
+  background: #93c5fd;
+  color: #fff;
+  cursor: progress;
+}
+
+.btn-auto {
+  width: auto;
+  margin-top: 0;
+}
+
+.spin {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.alert {
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 14px;
+  margin-bottom: 14px;
+  border: 1px solid;
+}
+
+.alert.err {
+  background: var(--red-bg);
+  color: var(--red);
+  border-color: #fecaca;
+}
+
+.alert.info {
+  background: var(--sky-bg);
+  color: var(--sky);
+  border-color: #bae6fd;
+}
+
+/* Spec 0017: the sign-in rate limit (amber: wait, not error) and the green banners outside Ayarlar. */
+.alert.warn {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border-color: #fde68a;
+}
+
+.alert.ok {
+  background: var(--green-bg);
+  color: var(--green);
+  border-color: #a7f3d0;
+}
+
+/* The brand above the sign-in form shows on a phone only (spec 0017, one column). */
+.mbrand {
+  display: none;
+}
+
+/* Hesabım link in the top bar (spec 0017): name + avatar, current-page state. */
+.top .me {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 6px 8px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.top .me .nm {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #94a3b8;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+.top .me.on .nm {
+  color: #475569;
+}
+
+.top .me.on {
+  border-color: var(--line);
+  background: var(--blue-soft);
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--mute);
+  margin: 14px 0 0;
+}
+
+/* ---- Shell ---- */
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 232px 1fr;
+}
+
+.rail {
+  background: var(--rail);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.rail :focus-visible {
+  outline-color: var(--focus-on-dark);
+  outline-offset: -3px;
+}
+
+.rail .brand {
+  font-size: 19px;
+  padding: 0 22px 18px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.rail nav {
+  margin-top: 12px;
+  flex: 1;
+}
+
+.rail a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 11px 22px;
+  font-size: 15px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.rail a.on {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.rail .foot {
+  padding: 0 22px;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.shell-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.top {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.top strong {
+  font-size: 16px;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.av {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.out {
+  font-weight: 600;
+  font-size: 13px;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px;
+  color: var(--ink);
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+}
+
+main {
+  padding: 28px;
+}
+
+.page-title {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 4px;
+  line-height: 1.1;
+}
+
+/* #475569 on the #f1f5f9 canvas is 6.9:1 (WCAG AA); the mockup's #64748b is 4.34:1 (spec 0005, V-2). */
+.psub {
+  color: #475569;
+  margin: 0 0 22px;
+}
+
+.psub-org {
+  max-width: min(60ch, 70%);
+}
+
+/* ---- Karne ---- */
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.hero {
+  padding: 20px 22px;
+  min-height: 132px;
+}
+
+.hero.dark {
+  background: var(--rail);
+  border-color: var(--rail);
+  color: #fff;
+}
+
+.lbl {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.dark .lbl {
+  color: #cbd5e1;
+}
+
+.fig {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 8px 0 4px;
+  color: var(--mute);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dark .fig {
+  color: #94a3b8;
+}
+
+.subn {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.dark .subn {
+  color: #cbd5e1;
+}
+
+.sk {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--slate-bg);
+  margin: 12px 0;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.dark .sk {
+  background: #1e293b;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.org {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.kv {
+  padding: 16px 22px;
+}
+
+.kv .v {
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.empty {
+  margin-top: 16px;
+  padding: 40px;
+  text-align: center;
+}
+
+.empty h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.empty p {
+  margin: 0 auto;
+  color: var(--mute);
+  max-width: 56ch;
+}
+
+.pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+.p-slate {
+  background: var(--slate-bg);
+  color: var(--slate);
+}
+
+.p-sky {
+  background: var(--sky-bg);
+  color: var(--sky);
+}
+
+/* ---- State cards (error, no permission, coming soon) ---- */
+.state {
+  margin: 60px auto 0;
+  max-width: 520px;
+  text-align: center;
+  padding: 36px;
+}
+
+.state.state-wide {
+  margin: 16px 0 0;
+  max-width: none;
+  padding: 40px;
+}
+
+.state.state-wide h1,
+.state.state-wide h2 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.state.state-wide p {
+  max-width: 56ch;
+  margin: 0 auto;
+}
+
+.state.state-wide .btn {
+  margin-top: 16px;
+}
+
+.state h1,
+.state h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.state p {
+  color: var(--mute);
+  margin: 0 0 18px;
+}
+
+.ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.ico-red {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.ico-slate {
+  background: var(--slate-bg);
+  color: var(--slate);
+}
+
+.ico-blue {
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+}
+
+/* Motion off when the user (or the test run) asks for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .sk {
+    animation: none;
+  }
+}
+
+/* Only the Karne screen must read well on a phone (docs/design.md, Responsive). */
+@media (max-width: 760px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+
+  .login .side {
+    display: none;
+  }
+
+  .login .form {
+    align-items: flex-start;
+    padding: 20px 16px;
+  }
+
+  .login .fcard {
+    padding: 22px;
+  }
+
+  .mbrand {
+    display: block;
+    font-weight: 800;
+    font-size: 18px;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+
+  .mbrand b {
+    color: var(--blue);
+  }
+
+  .top .me .nm {
+    display: none;
+  }
+
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  /* The phone header (spec 0018): no rail; "☰" button, title, avatar, Çıkış; the menu pushes the page down. */
+  .rail,
+  .top .who > span:first-child:not(.av) {
+    display: none;
+  }
+
+  .top {
+    padding: 8px 16px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 12px;
+  }
+
+  .top strong {
+    flex: 1;
+  }
+
+  .menu-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    font-size: 20px;
+    line-height: 1;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .phone-menu {
+    order: 1;
+    /* A negative margin does not widen a flex item; the basis does, and it wins over `width` (V1-1). */
+    flex-basis: calc(100% + 32px);
+    margin: 4px -16px -8px;
+    background: var(--rail);
+    color: #e2e8f0;
+    padding: 8px 0 12px;
+  }
+
+  .phone-menu[hidden] {
+    display: none;
+  }
+
+  .phone-menu :focus-visible {
+    outline: 3px solid var(--focus-on-dark);
+    outline-offset: -3px;
+  }
+
+  .phone-menu a {
+    display: flex;
+    align-items: center;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 11px 22px;
+    font-size: 15px;
+    min-height: 44px;
+  }
+
+  .phone-menu a.on {
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .phone-who {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 8px 22px 0;
+    padding-top: 12px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 13px;
+  }
+
+  .phone-who strong {
+    color: #e2e8f0;
+    font-size: 14px;
+  }
+
+  main {
+    padding: 20px 16px;
+  }
+
+  .page-title {
+    font-size: 28px;
+  }
+
+  .grid4 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .org {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .grid4 {
+    grid-template-columns: 1fr;
+  }
+}

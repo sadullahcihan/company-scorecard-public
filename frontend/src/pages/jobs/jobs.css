@@ -1,0 +1,96 @@
+/* İşler ve Gelir (spec 0009) — layout of the approved mockup on top of the kit; no kit rule is overridden. */
+.jobs-heroes {
+  margin-bottom: 16px;
+}
+
+.plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.plan-head .h2 {
+  margin: 0;
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.cancelled {
+  color: var(--mute);
+  text-decoration: line-through;
+}
+
+.red-text {
+  color: var(--red, #b91c1c);
+}
+
+.plan-editor input,
+.plan-editor select {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.mm {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.mm.ok {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+/* Write actions inside the plan table's cells (spec 0009): 36px minimum for the compact in-table actions. */
+.plan-act {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.coll-line,
+.inv-line {
+  margin-top: 2px;
+}
+
+.term-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* A locked (invoiced) amount: #334155 on #f1f5f9 is 9.45:1 (spec 0018, CB-12). */
+.plan-editor input.locked {
+  background: #f1f5f9;
+  color: #334155;
+  cursor: not-allowed;
+}
+
+/* 12px between the plan card and the Geçmiş card (spec 0018, CB-12; mockup 0009 #9, #10). */
+.jobs-heroes ~ .card + .card {
+  margin-top: 12px;
+}
+
+.mm.bad {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* İş detayı "Plan yok" card: mockup 0009 #11 draws it flush under the hero row (the row's own 16px
+   margin is the gap) with 26px padding; the mockup's history card sits 12px below it (margin-top:12px),
+   so the card carries margin-bottom: 12px. Scoped to the detail page, the only one with .jobs-heroes. */
+.jobs-heroes ~ .state.state-wide {
+  margin-top: 0;
+  margin-bottom: 12px;
+  padding: 26px;
+}

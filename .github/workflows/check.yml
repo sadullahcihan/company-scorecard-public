@@ -1,0 +1,75 @@
+name: check
+on:
+  push:
+  pull_request:
+
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # doctor diffs specs/done/ against the PR's merge-base; a shallow clone has no base
+      - name: Workspace health (spec/plan gates are failures in CI)
+        run: ./scripts/doctor --strict
+      - name: Self-test (scripts/check, doctor and residue behave as documented)
+        run: ./scripts/selftest
+
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: scorecard
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U scorecard"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Throw-away values for this job only (spec 0005): the service password above and a random
+      # JWT key; no repository secret is involved. .env values are quoted (check.conf sources it).
+      - name: Write .env for the job
+        run: |
+          {
+            echo 'SCORECARD_TEST_DB="Host=localhost;Port=5432;Username=scorecard;Password=ci-only-not-a-secret"'
+            echo 'SCORECARD_DEV_DB="Host=localhost;Port=5432;Database=scorecard_dev;Username=scorecard;Password=ci-only-not-a-secret"'
+            echo "SCORECARD_JWT_KEY=\"$(openssl rand -hex 32)\""
+            echo 'SCORECARD_SEED_PASSWORD_OWNER="ci-owner-password"'
+            echo 'SCORECARD_SEED_PASSWORD_VIEWER="ci-viewer-password"'
+          } > .env
+      # --fast is for the inner loop only; CI always runs the full contract (docs/testing.md).
+      - name: Verification contract
+        run: ./scripts/check
+
+  extension:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extensions/vscode
+    steps:
+      - uses: actions/checkout@v4
+      # a project that adopted ANEW (scripts/adopt) has no extensions/: the job passes without it
+      - uses: actions/setup-node@v4
+        if: hashFiles('extensions/vscode/package.json') != ''
+        with:
+          node-version: 24
+      - name: Install (dev dependencies only)
+        if: hashFiles('extensions/vscode/package.json') != ''
+        run: npm ci
+      - name: Typecheck and tests (the integration tests run the real scripts/status and scripts/gate)
+        if: hashFiles('extensions/vscode/package.json') != ''
+        run: npm test
+      - name: Package the .vsix
+        if: hashFiles('extensions/vscode/package.json') != ''
+        run: npm run package

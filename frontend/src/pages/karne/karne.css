@@ -1,0 +1,339 @@
+/* Karne (spec 0008) — layout of the approved mockup on top of the kit; no kit rule is overridden.
+   Text on the tinted cards is #475569 (6.9:1 on the canvas, >= 7:1 on white): the mockup's #64748b is only 4.3-4.8:1. */
+.sk-title {
+  width: 260px;
+  max-width: 100%;
+  height: 34px;
+}
+
+.sk-range {
+  width: 300px;
+  max-width: 100%;
+  margin-bottom: 22px;
+}
+
+.sk-panel {
+  padding: 18px;
+}
+
+.sk-panel .sk {
+  height: 18px;
+  margin: 18px 0;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+.row2 .chart {
+  max-width: none;
+  padding-bottom: 0;
+}
+
+/* The chart card is no taller than mockup 0015 #0 draws it (spec 0018, CB-15): its spacing, with the 230px frame of BarChart. */
+.row2 .chart svg {
+  margin-top: 8px;
+}
+
+.row2 .chart .legend {
+  padding: 4px 22px;
+}
+
+.row2 .chart details {
+  padding: 0 22px 4px;
+}
+
+/* ---- Aging split ---- */
+.age .ar {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 22px;
+  font-size: 14px;
+}
+
+.age .ar-none {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.age .ar b {
+  font-variant-numeric: tabular-nums;
+}
+
+.age .tr {
+  height: 8px;
+  background: var(--slate-bg);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+/* The length is the bucket's share of the open amount, worked out by CSS from the two figures the API sent. */
+.age .tr span {
+  display: block;
+  height: 100%;
+  width: calc(var(--v) / var(--t) * 100%);
+  background: var(--blue);
+}
+
+.age .ex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.age .ex > span:last-child {
+  white-space: nowrap;
+}
+
+.age .tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate);
+  border: 1px dashed #64748b;
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-left: 4px;
+}
+
+.age .sm {
+  padding: 2px 22px 12px;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* ---- Gelir − gider and Geciken tahsilat (spec 0016 mockup `.row3.two`): two columns whatever the card count ---- */
+.soonrow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* ---- Hedefe göre durum (spec 0016, mockup `.tband`): the dark band under the Dönem chip ----
+   Light text on the rail colour: #cbd5e1 is 12.0:1, #94a3b8 6.9:1, #93c5fd 9.6:1 on #0f172a. */
+.tband {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.1fr) 2fr auto;
+  gap: 28px;
+  align-items: center;
+  background: var(--rail);
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px 26px;
+  margin-bottom: 16px;
+}
+
+.tband.tband-none {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.tband .lbl {
+  color: #cbd5e1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tband .tband-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  border: 1px dashed #94a3b8;
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+.tband .tfig {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tband .tarr {
+  color: #94a3b8;
+  font-weight: 600;
+  margin: 0 6px;
+}
+
+.tband .tbar {
+  height: 12px;
+  background: #1e293b;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.tband .tbar span {
+  display: block;
+  height: 100%;
+  background: #3b82f6;
+  border-radius: 99px;
+}
+
+.tband .tsub {
+  font-size: 14px;
+  color: #cbd5e1;
+  margin-top: 10px;
+}
+
+.tband .tsub b {
+  color: #fff;
+}
+
+.tband .tbn {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.tband .tpct {
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #93c5fd;
+  text-align: right;
+  min-width: 96px;
+}
+
+.tband .tpct small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #cbd5e1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tband .sk {
+  background: #1e293b;
+}
+
+/* ---- Karne v2 cards (spec 0015, mockup .mc): padding 18/22, figure margin 6/6, breakdown, note, basis line pinned to the bottom ---- */
+.card.v2c {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px;
+  min-height: 0;
+}
+
+.v2c .lbl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.v2c .fig {
+  margin: 6px 0;
+}
+
+.v2c .v2kl {
+  font-size: 14px;
+}
+
+.v2c .v2kl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+.v2c .v2kl span {
+  color: var(--mute);
+}
+
+.v2c .v2kl b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.v2c .v2ln {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.v2c .v2gap {
+  height: 10px;
+}
+
+.v2c .v2bn {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.v2c .scope {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate);
+  border: 1px dashed #64748b;
+  border-radius: 999px;
+  padding: 2px 8px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Only the Karne must read on a phone (docs/design.md, Responsive): one column, the band first. */
+@media (max-width: 760px) {
+  .row2,
+  .soonrow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tband,
+  .tband.tband-none {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .tband .tpct {
+    text-align: left;
+  }
+
+  .tband .tfig {
+    font-size: 26px;
+  }
+
+  /* Label, bar and "₺… · n teklif" stay on one line, as mockup 0015 #11 draws them (spec 0018, CB-15). */
+  .age .ar {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+
+  .age .ar > span:last-child {
+    white-space: nowrap;
+  }
+
+  .age .ar.ar-none {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The empty panel sits 16px under the cards, as in the mockup (the kit's state card keeps 60px elsewhere). */
+.karne-empty .state {
+  margin-top: 16px;
+}

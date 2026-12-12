@@ -1,0 +1,273 @@
+/* Ayarlar (spec 0011) — page-local parts; the kit does not grow. Tokens come from ../../styles.css. */
+
+.sec {
+  padding: 0 0 6px;
+}
+
+.set-layout h2.ch {
+  margin: 0;
+}
+
+.sec .body {
+  padding: 6px 22px 18px;
+}
+
+/* ---- Form fields ---- */
+.fld {
+  margin-bottom: 12px;
+}
+
+.fld label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 12px 0 6px;
+}
+
+.fld .hint {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 5px 0 0;
+}
+
+.fld .err {
+  font-size: 13px;
+  color: var(--red);
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.set-layout input[readonly] {
+  background: #f8fafc;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+.ro {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ro input {
+  flex: 1;
+}
+
+/* ---- Month select (a listbox button; the list is the kit's .listbox) ---- */
+.selw {
+  position: relative;
+}
+
+.selw .sel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font);
+  font-size: 15px;
+  padding: 10px 12px;
+  border: 1px solid #8492a6;
+  border-radius: 10px;
+  min-height: 44px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.selw .sel[disabled] {
+  background: #f8fafc;
+  color: #64748b;
+  border-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.selw .sel.on {
+  border-color: var(--blue);
+  outline: 3px solid var(--focus-on-dark);
+}
+
+.selw .sel.on:focus-visible {
+  outline-color: var(--focus);
+}
+
+.selw .listbox {
+  top: 50px;
+  width: 100%;
+  max-height: 230px;
+  overflow: auto;
+}
+
+/* The list holds focus (aria-activedescendant); the soft shadow is the frame, the active option a tint plus a bar. */
+.selw .listbox:focus,
+.selw .listbox:focus-visible {
+  outline: none;
+}
+
+.selw .listbox li.active {
+  background: var(--blue-soft);
+  box-shadow: inset 4px 0 0 var(--blue);
+}
+
+/* ---- Banners (the kit's .alert has .err and .info only) ---- */
+.alert.ok {
+  background: var(--green-bg);
+  color: var(--green);
+  border-color: #a7f3d0;
+}
+
+.alert.warn {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border-color: #fde68a;
+}
+
+.alert .row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ---- Users ---- */
+.ucount {
+  font-size: 13px;
+  color: var(--mute);
+  padding: 10px 22px 4px;
+}
+
+.utab {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.utab th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+  padding: 14px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.utab td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.utab td.nm {
+  font-weight: 600;
+}
+
+.utab td.nm .info-tag {
+  margin-left: 6px;
+}
+
+.utab td .pill {
+  white-space: nowrap;
+}
+
+/* Error panel inside the users card: no second card frame. */
+.sec .state {
+  border: 0;
+  margin: 10px auto 0;
+  padding: 22px;
+}
+
+/* ---- Categories ---- */
+.catc {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+}
+
+.catc p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.lnkb {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue-ink);
+  background: #fff;
+  border: 1px solid #8492a6;
+  border-radius: 10px;
+  padding: 10px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .catc {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---- Page and form (S6) ---- */
+.set-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.set-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .set-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The month label is a div (it names a button): style it like the <label>s, not like the kit's .lbl caption. */
+.fld .lbl {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+  margin: 12px 0 6px;
+}
+
+.ffoot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 18px -22px 0;
+  padding: 14px 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ffoot .fstat {
+  margin-right: auto;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+@media (max-width: 640px) {
+  .ffoot {
+    flex-wrap: wrap;
+  }
+
+  .ffoot .fstat {
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,241 @@
+/* Hedefler (spec 0016) — layout of the approved mockup (1796928726-833a) on top of the kit; no kit rule is overridden.
+   Muted text is #475569 on white and on the tinted rows (>= 7:1), never the mockup's #64748b on a tint. */
+.t-sk-title {
+  width: 260px;
+  max-width: 100%;
+  height: 34px;
+}
+
+.t-sk-range {
+  width: 340px;
+  max-width: 100%;
+  margin-bottom: 22px;
+}
+
+.t-sk-panel {
+  padding: 18px;
+}
+
+.t-sk-panel .sk {
+  height: 16px;
+  margin: 16px 0;
+}
+
+.hstrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.two2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.two2 .mt {
+  margin-top: 16px;
+}
+
+.two2 .chart {
+  max-width: none;
+}
+
+/* ---- The table ---- */
+.ttab {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+}
+
+.ttab th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #475569;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ttab th:nth-child(1) {
+  width: 150px;
+}
+
+.ttab td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ttab td.amt {
+  font-weight: 700;
+}
+
+.ttab td.m,
+.ttab .m {
+  color: #475569;
+}
+
+.ttab tr.q td {
+  background: #f8fafc;
+  font-weight: 700;
+  border-top: 1px solid var(--line);
+}
+
+.ttab tr.y td {
+  background: #eef2f7;
+  font-weight: 800;
+  border-top: 2px solid #cbd5e1;
+  border-bottom: 0;
+}
+
+.ttab .info-tag {
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+/* ---- The edit form ---- */
+.tform .hint2 {
+  font-size: 13px;
+  color: #475569;
+  padding: 10px 22px 0;
+  margin: 0;
+}
+
+.tform .tbanner {
+  padding: 10px 22px 0;
+}
+
+.ttab.ed td {
+  padding: 5px 14px;
+  white-space: normal;
+}
+
+/* The figures stay on one line, "(devam ediyor)" included, as the mockup (VERIFY V1-3); only the input cell wraps its error. */
+.ttab.ed td.m {
+  white-space: nowrap;
+}
+
+.ttab.ed th:nth-child(2) {
+  width: 250px;
+}
+
+.ttab.ed label {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.ttab.ed input {
+  width: 140px;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+.ttab .chg {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue-ink);
+  margin-left: 8px;
+}
+
+.ttab tr.bad td {
+  background: #fef2f2;
+}
+
+.ttab .err {
+  font-size: 12px;
+  color: var(--red);
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+.tform .formfoot {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.tform .formfoot .st {
+  margin-right: auto;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* ---- History ---- */
+.hist .hg {
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.hist .hg .hd {
+  font-size: 12px;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.hist .hg .c {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.hist .hg.new {
+  background: var(--blue-soft);
+}
+
+.hist details {
+  padding: 0;
+}
+
+.hist summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--blue-ink);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.hist .more {
+  padding: 10px 22px;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* ---- No target for the year ---- */
+.card.wide {
+  padding: 40px;
+  text-align: center;
+}
+
+.card.wide h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.card.wide p {
+  margin: 0 auto 16px;
+  color: #475569;
+  max-width: 60ch;
+}
+
+/* The Finance/Viewer read-only line sits on the page background (--bg #f1f5f9): the kit's --mute is 4.34:1 there (VERIFY V1-2). */
+.small.t-readonly {
+  color: #475569;
+}

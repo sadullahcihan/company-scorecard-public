@@ -1,0 +1,310 @@
+/* Giderler (spec 0010) — layout of the approved mockup on top of the kit and the quotes page's dialog form rules;
+   no kit rule is overridden. Muted lines that can sit on the selected row use #475569 (>= 7:1 on #eff6ff and white). */
+.x-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 16px;
+  align-items: start;
+}
+
+.x-two > div > .side + .side,
+.x-two > div > .side + .notec,
+.x-two > div > .notec + aside,
+.x-two > div > .side + aside {
+  margin-top: 12px;
+}
+
+.x-sk-title {
+  width: 340px;
+  max-width: 100%;
+  height: 30px;
+}
+
+.x-sk-range {
+  width: 260px;
+  max-width: 100%;
+  margin-bottom: 22px;
+}
+
+/* ---- Summary strip ---- */
+.x-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 10px 22px;
+  margin-bottom: 12px;
+}
+
+.x-strip > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+}
+
+.x-strip .lbl {
+  width: 100%;
+  font-size: 11px;
+}
+
+/* Loading: one bar across the strip card, no four-cell grid. */
+.x-strip.x-strip-sk {
+  display: block;
+}
+
+/* Loading: header-less table skeleton (the kit's DataTable keeps its headers elsewhere, PB-4). */
+.x-table-sk {
+  padding: 8px 20px;
+}
+
+.x-table-sk .sk {
+  height: 14px;
+  margin: 18px 0;
+}
+
+.x-sf {
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.x-sf.red {
+  color: var(--red);
+}
+
+.x-strip .x-sk-cell {
+  width: 100%;
+  height: 36px;
+}
+
+/* ---- Table cells ---- */
+.x-cell b,
+.x-cell .small {
+  display: block;
+}
+
+.x-ell {
+  max-width: 130px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.small.x-meta {
+  color: #475569;
+}
+
+/* ---- Category card ---- */
+.chh {
+  min-height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.lnk {
+  background: none;
+  border: 0;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue-ink);
+  text-decoration: underline;
+  min-height: 44px;
+  padding: 0 4px;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.kvb {
+  list-style: none;
+  margin: 0;
+  padding: 6px 22px 8px;
+}
+
+.kvb li {
+  padding: 3px 0;
+}
+
+.kr {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.meter {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+  margin-top: 3px;
+}
+
+/* The bar's length is worked out by CSS from the two figures the API sent (the category and the largest one). */
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--blue);
+  width: calc(var(--v) / var(--t) * 100%);
+}
+
+@media (max-width: 1100px) {
+  .x-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Side panel actions ---- */
+.x-two .acts {
+  padding: 10px 22px;
+}
+
+/* ---- Dialog forms (the field, row and radio rules come from the quotes page) ---- */
+.x-frow3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.x-narrow {
+  max-width: 260px;
+}
+
+.dlg .danger-o {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.dlg .x-delete {
+  margin-right: auto;
+}
+
+/* ---- Categories dialog ---- */
+.dlg .x-intro {
+  margin-top: -6px;
+}
+
+.cl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.cl li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px auto;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cl li:last-child {
+  border-bottom: 0;
+}
+
+.cl .x-flush {
+  margin: 0;
+}
+
+.ca {
+  display: flex;
+  gap: 8px;
+}
+
+.x-addrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+.x-addrow .btn {
+  margin-top: 36px;
+}
+
+.empty-note {
+  padding: 22px;
+  text-align: center;
+  box-shadow: none;
+}
+
+.empty-note h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.empty-note p {
+  margin: 0;
+  color: var(--mute);
+}
+
+@media (max-width: 760px) {
+  .x-frow3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.x-need {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.x-req {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+/* The amount column is wider so "Tutar (₺, KDV hariç) (zorunlu)" fits on one line; a label never clips. */
+.x-frow3 label {
+  min-width: 0;
+}
+
+/* The payment column stays on one line ("ödeme 08.12.2026"), so rows are as tall as in the mockup. */
+.x-pay,
+.x-pay .small {
+  white-space: nowrap;
+}
+
+/* ---- Delete confirmation: the expense in a bordered card above the text ---- */
+.x-delcard {
+  padding: 14px 18px;
+  box-shadow: none;
+  margin-bottom: 12px;
+}
+
+.x-delcard b,
+.x-delcard .small {
+  display: block;
+}
+
+/* Each meta item is one unit with its separator attached: wrapping only happens between items. */
+.x-delcard .x-meta .x-meta-item,
+.x-delcard .x-meta .x-meta-item b {
+  display: inline;
+  white-space: nowrap;
+}
+
+/* Giderler, Yeni gider / Gideri düzenle (spec 0018, CB-14): the "İş" picker has its own full-width row, so "İŞ-004 · Eğitim ve
+   devreye alma" shows in full; a longer title is cut with "…" inside the field, with room right of the text for the arrow. */
+.frow.job-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+select.job-pick {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-right: 36px;
+}

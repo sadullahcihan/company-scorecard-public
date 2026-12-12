@@ -1,0 +1,243 @@
+/* Teklif Hattı (spec 0006) — layout of the approved mockup on top of the kit; no kit rule is overridden. */
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+.two-full {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.q-title small {
+  display: block;
+}
+
+.q-title .small {
+  margin-top: 2px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.side .ch {
+  margin: 0;
+}
+
+.kvl {
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.kvl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+.kvl > div > span:first-child {
+  color: var(--mute);
+}
+
+.kvl b {
+  text-align: right;
+}
+
+.rev {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rev li {
+  display: flex;
+  gap: 14px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.rev .rn {
+  font-weight: 800;
+  color: var(--blue-ink);
+  font-family: ui-monospace, Consolas, monospace;
+  width: 26px;
+  flex: none;
+}
+
+.rev li.cur {
+  background: var(--blue-soft);
+}
+
+.side-note {
+  margin: 0;
+  padding: 12px 22px 18px;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 14px 22px;
+}
+
+.acts-wrap {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  bottom: 52px;
+  z-index: 3;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  min-width: 180px;
+}
+
+.menu button {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.menu button:hover,
+.menu button:focus-visible {
+  background: var(--blue-soft);
+}
+
+.side-error {
+  margin: 14px 22px 0;
+}
+
+/* ---- Forms in dialogs ---- */
+.frow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.f {
+  margin-bottom: 10px;
+}
+
+.f label {
+  margin: 8px 0 6px;
+}
+
+select,
+textarea {
+  width: 100%;
+  font-family: var(--font);
+  font-size: 15px;
+  padding: 10px 12px;
+  border: 1px solid #8492a6;
+  border-radius: 10px;
+  min-height: 44px;
+  background: #fff;
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+}
+
+select[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+.f .link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--blue-ink);
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 24px;
+}
+
+.rg {
+  border: 0;
+  padding: 0;
+  margin: 0 0 8px;
+}
+
+.rg legend {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.dlg .radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 15px;
+  margin: 0 18px 0 0;
+  min-height: 44px;
+}
+
+.radio input {
+  width: 18px;
+  min-height: 18px;
+}
+
+.dlg .alert:focus-visible {
+  outline: 3px solid var(--focus);
+}
+
+.dlg .callout {
+  margin-top: 0;
+}
+
+@media (max-width: 1100px) {
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The age cell never wraps ("33 g"), verify 0006 R1 V-4. */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Muted lines that can sit on the selected row / current revision (#eff6ff): the kit's #64748b is
+   4.37:1 there, under WCAG AA; #475569 is 7.2:1 on #eff6ff and 7.6:1 on white (verify 0006 R1 V-1). */
+.small.q-meta,
+.rev .small {
+  color: #475569;
+}
+
+/* "neden: <reason>" under a lost quote's pill (spec 0018, CB-13): the same muted colour as the meta line, 7.6:1 on white. */
+.small.q-reason {
+  color: #475569;
+  margin-top: 4px;
+}

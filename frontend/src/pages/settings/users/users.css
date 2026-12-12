@@ -1,0 +1,316 @@
+/* Kullanıcılar administration (spec 0012) — every class is `usr-` prefixed, so none collides with settings.css or the kit. Tokens come from ../../../styles.css. */
+
+.usr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.usr-head .ch {
+  border-bottom: 0;
+}
+
+.usr-banner {
+  padding: 12px 22px 0;
+}
+
+.usr-banner .alert {
+  margin: 0;
+}
+
+.usr-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.usr-email {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--mute);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.usr-role-cell {
+  white-space: nowrap;
+}
+
+.usr-off {
+  margin-left: 6px;
+}
+
+/* A deactivated row is muted: --mute on white is 4.76:1 (users.contrast.test.ts holds it at 4.5:1 or more). */
+.usr-row-off .nm,
+.usr-row-off .usr-email {
+  color: var(--mute);
+}
+
+/* The just-added row is light blue (mockup tab 7); there --mute is 4.37:1, so its e-mail is --slate (users.contrast.test.ts). */
+.usr-row-new td {
+  background: var(--blue-soft);
+}
+
+.usr-row-new .usr-email {
+  color: var(--slate);
+}
+
+.usr-actcol {
+  width: 64px;
+}
+
+.usr-act {
+  text-align: right;
+}
+
+.usr-actions {
+  position: relative;
+  display: inline-block;
+}
+
+.usr-more {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #8492a6;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.usr-more:focus-visible,
+.usr-item:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.usr-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  min-width: 190px;
+  padding: 6px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+}
+
+.usr-item {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.usr-item:hover,
+.usr-item:focus {
+  background: var(--blue-soft);
+}
+
+.usr-item-danger {
+  color: var(--red);
+}
+
+/* ---- Add and role dialogs ---- */
+/* The line under a dialog's title (mockup .dlg .sub). */
+.usr-sub {
+  margin: -8px 0 14px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.usr-roles {
+  margin: 12px 0 10px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.usr-roles legend {
+  padding: 0;
+  margin: 10px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.usr-role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Two classes deep, so the kit's ".dlg label" margin does not reach the cards. */
+.usr-roles .usr-role {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 400;
+  background: #fff;
+  border: 1px solid #8492a6;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.usr-role.on {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.usr-roles[aria-invalid='true'] .usr-role {
+  border-color: var(--red);
+}
+
+/* A small inline radio (mockup .ropt input): the kit's input rule would make it a 44px full-width box. */
+.usr-role input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  margin: 3px 0 0;
+  padding: 0;
+}
+
+.usr-role-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.usr-role b,
+.usr-role small {
+  display: block;
+}
+
+.usr-role b {
+  font-size: 14px;
+}
+
+.usr-role small {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--mute);
+}
+
+/* The selected card is --blue-soft: --mute there is 4.37:1, so its text is --slate (users.contrast.test.ts holds 4.5:1 or more). */
+.usr-role.on small {
+  color: var(--slate);
+}
+
+/* " · şu anki" after the current role's name (mockup .ropt.cur b::after): regular weight, muted; on the selected card --slate (4.5:1). */
+.usr-cur {
+  font-weight: 400;
+  color: var(--mute);
+}
+
+.usr-role.on .usr-cur {
+  color: var(--slate);
+}
+
+.usr-pw {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.usr-pw input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* What a deactivation or reactivation means (mockup .cfl). */
+.usr-cfl {
+  margin: 0 0 6px;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--slate);
+}
+
+.usr-cfl li {
+  margin: 4px 0;
+}
+
+@media (max-width: 640px) {
+  .usr-role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* One column: the head row is visually hidden (still read), each user is a block with the 44px actions button on its right. */
+  .utab thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .utab tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .utab tbody td {
+    border-bottom: 0;
+  }
+
+  .utab td.nm {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .utab td.usr-role-cell {
+    grid-column: 1;
+    padding-top: 0;
+  }
+
+  .utab td.usr-act {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* The row of a just-reset user is briefly light blue like a new row (spec 0019, requirement 9). */
+.usr-row-hl td {
+  background: var(--blue-soft);
+}
+
+.usr-row-hl .usr-email {
+  color: var(--slate);
+}
+
+/* On a phone each row is a grid block with a gap between its cells: the tint sits on the row, not on the cells, so no cell shows a block of its own behind the "⋯" button (spec 0019, VERIFY V1-2). */
+@media (max-width: 640px) {
+  .utab tbody tr.usr-row-hl,
+  .utab tbody tr.usr-row-new {
+    background: var(--blue-soft);
+  }
+
+  .usr-row-hl td,
+  .usr-row-new td {
+    background: transparent;
+  }
+}

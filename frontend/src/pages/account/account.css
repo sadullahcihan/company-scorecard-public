@@ -1,0 +1,129 @@
+/* Spec 0017: Hesabım and "Şifreni belirle" (mockup 1796989484-5454, "spec 0017 additions"). Scoped to .acct / .pwc. */
+.acct {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.acct-kv {
+  margin: 0;
+  padding: 10px 22px 4px;
+}
+
+.acct-kv div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  padding: 6px 0;
+}
+
+.acct-kv dt {
+  color: var(--mute);
+}
+
+.acct-kv dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.acct-note,
+.pwc-note {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 0;
+}
+
+.acct-note {
+  padding: 0 22px 16px;
+}
+
+.pwc-note {
+  margin-top: 12px;
+}
+
+.pwc-body {
+  padding: 6px 22px 18px;
+}
+
+.pwc-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.pwc-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pwc-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.pwc .field-error {
+  font-size: 13px;
+  color: var(--red);
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.pwc .alert {
+  margin-top: 12px;
+}
+
+.pwc-forced .alert {
+  margin-top: 0;
+}
+
+.pwc-who {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--mute);
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.pwc-who .av {
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+}
+
+.pwc-out {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 14px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue-ink);
+  cursor: pointer;
+}
+
+.pwc-out:focus-visible {
+  outline: 3px solid var(--blue-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .acct {
+    grid-template-columns: 1fr;
+  }
+}
